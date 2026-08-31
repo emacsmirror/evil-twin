@@ -14,20 +14,7 @@
 ;;; Commentary:
 
 ;; The evil twin of your keyboard: two keys, struck as one, do a single
-;; deed.  `evil-twin' marries `key-chord' to `evil' the right way.
-;;
-;; The usual way people combine key-chord with evil is to globally toggle
-;; `key-chord-mode' on and off from evil state-change hooks (disable it in
-;; insert/emacs state, re-enable it in normal state).  That approach is
-;; fragile: `key-chord-mode' is a *global* mode, but state-change hooks fire
-;; per buffer and only on an actual state *transition*.  Switch to a buffer
-;; that is already in normal state (no transition) after key-chord was
-;; disabled elsewhere, and it stays disabled -- chords silently stop working.
-;;
-;; This package takes the opposite, simpler approach: `key-chord-mode' stays
-;; on at all times, and chords are bound directly into evil's per-state
-;; keymaps.  key-chord only ever intercepts a keypress when a chord is bound
-;; in the *currently active* keymaps, so:
+;; deed.  `evil-twin' marries `key-chord' to `evil' the right way so:
 ;;
 ;;   - a chord fires only in the evil states you bound it to;
 ;;   - in every other state (e.g. insert) key-chord adds ZERO latency,
@@ -73,7 +60,7 @@ Each element is an evil state symbol such as `normal', `motion',
   (let ((sym (intern (format "evil-%s-state-map" state))))
     (if (and (boundp sym) (keymapp (symbol-value sym)))
         (symbol-value sym)
-      (error "evil-twin: no evil state map for `%s'" state))))
+      (error "No evil state map for `%s'" state))))
 
 ;;;###autoload
 (defun evil-twin-define (key command &optional states)

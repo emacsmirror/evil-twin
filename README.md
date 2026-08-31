@@ -31,32 +31,6 @@ keymap.
 `evil-twin` is the small amount of glue that makes key chords behave sanely
 under evil.
 
-## Why not just use key-chord with evil directly?
-
-The common recipe is to turn `key-chord-mode` on and off from evil
-state-change hooks: disable it in insert/emacs state (so chords don't fire
-while you type prose), re-enable it in normal state.
-
-That approach is fragile. `key-chord-mode` is a **global** mode, but
-state-change hooks fire **per buffer** and only on an actual state
-**transition**. So:
-
-1. You type in buffer B (insert state) → a hook turns `key-chord-mode` off
-   *globally*.
-2. You switch to buffer A, which is *already* in normal state → **no
-   transition happens**, so no hook re-enables it.
-3. Chords are now silently dead in buffer A even though you're in normal state.
-
-`evil-twin` sidesteps this entirely. It leaves `key-chord-mode` **on at all
-times** and binds chords directly into evil's per-state keymaps. key-chord only
-intercepts a keypress when a chord is bound in the *currently active* keymaps,
-which means:
-
-- a chord fires **only** in the evil states you bound it to;
-- in every other state (e.g. insert) key-chord adds **zero** latency, because
-  no chord starts with those keys there;
-- nothing depends on state-transition hooks, so nothing ever gets stuck.
-
 ## Installation
 
 `evil-twin` requires `key-chord` and `evil`.
@@ -100,8 +74,7 @@ In `config.el`:
   (evil-twin-define-many
    '(("fl" . next-buffer)
      ("fj" . previous-buffer)
-     ("ow" . delete-other-windows)
-     ("sl" . split-window-right))))
+     ("ow" . delete-other-windows))))
 ```
 
 ### Manual
@@ -130,8 +103,7 @@ Then define chords:
 (evil-twin-define-many
  '(("fl" . next-buffer)
    ("fj" . previous-buffer)
-   ("ow" . delete-other-windows)
-   ("sl" . split-window-right)))
+   ("ow" . delete-other-windows)))
 
 ;; remove a chord
 (evil-twin-unset "fj")
@@ -139,13 +111,13 @@ Then define chords:
 
 ## API
 
-| Symbol | Description |
-|--------|-------------|
-| `evil-twin-mode` | Global minor mode. Enabling it turns on `key-chord-mode`; disabling it turns it back off. |
-| `evil-twin-define` `KEY COMMAND &optional STATES` | Bind the two-character chord `KEY` to `COMMAND` in evil `STATES`. |
-| `evil-twin-unset` `KEY &optional STATES` | Remove the chord `KEY` from evil `STATES`. |
-| `evil-twin-define-many` `BINDINGS &optional STATES` | Bind an alist of `(KEY . COMMAND)` pairs at once. |
-| `evil-twin-default-states` | The states used when `STATES` is omitted. Defaults to `(normal motion)`. |
+| Symbol                                              | Description                                                                               |
+|-----------------------------------------------------|-------------------------------------------------------------------------------------------|
+| `evil-twin-mode`                                    | Global minor mode. Enabling it turns on `key-chord-mode`; disabling it turns it back off. |
+| `evil-twin-define` `KEY COMMAND &optional STATES`   | Bind the two-character chord `KEY` to `COMMAND` in evil `STATES`.                         |
+| `evil-twin-unset` `KEY &optional STATES`            | Remove the chord `KEY` from evil `STATES`.                                                |
+| `evil-twin-define-many` `BINDINGS &optional STATES` | Bind an alist of `(KEY . COMMAND)` pairs at once.                                         |
+| `evil-twin-default-states`                          | The states used when `STATES` is omitted. Defaults to `(normal motion)`.                  |
 
 `STATES` is a list of evil state symbols: `normal`, `motion`, `visual`,
 `insert`, `operator`, `replace`, or `emacs`.
