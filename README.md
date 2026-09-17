@@ -1,8 +1,5 @@
 # evil-twin
 
-[![MELPA](https://melpa.org/packages/evil-twin-badge.svg)](https://melpa.org/#/evil-twin)
-[![MELPA Stable](https://stable.melpa.org/packages/evil-twin-badge.svg)](https://stable.melpa.org/#/evil-twin)
-
 > The evil twin of your keyboard: two keys, struck as one, do a single deed.
 
 `evil-twin` marries [key-chord](https://github.com/emacsorphanage/key-chord)
@@ -35,25 +32,16 @@ under evil.
 
 `evil-twin` requires `key-chord` and `evil`.
 
-### MELPA (recommended)
-
-```elisp
-(use-package evil-twin
-  :after evil
-  :config
-  (evil-twin-mode 1)
-  (evil-twin-define "fj" #'previous-buffer)
-  (evil-twin-define "fl" #'next-buffer))
-```
-
-### straight.el
+### straight.el / `use-package` (recommended)
 
 ```elisp
 (use-package evil-twin
   :straight (:host github :repo "teeann/evil-twin")
   :after evil
   :config
-  (evil-twin-mode 1))
+  (evil-twin-mode 1)
+  (evil-twin-define "fj" #'previous-buffer)
+  (evil-twin-define "fl" #'next-buffer))
 ```
 
 ### Doom Emacs
