@@ -1,6 +1,7 @@
 ;;; evil-twin.el --- Evil-state-aware key chords -*- lexical-binding: t; -*-
 
 ;; Author: teeann
+;; Assisted-by: Claude:claude-opus-4-8
 ;; Maintainer: teeann
 ;; Version: 0.1.0
 ;; Package-Requires: ((emacs "25.1") (key-chord "0.6") (evil "1.0.0"))
