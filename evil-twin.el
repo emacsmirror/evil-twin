@@ -63,7 +63,6 @@ Each element is an evil state symbol such as `normal', `motion',
         (symbol-value sym)
       (error "No evil state map for `%s'" state))))
 
-;;;###autoload
 (defun evil-twin-define (key command &optional states)
   "Bind the two-key chord KEY to COMMAND in evil STATES.
 
@@ -77,13 +76,11 @@ states and adds no latency in any other state."
   (dolist (state (or states evil-twin-default-states))
     (key-chord-define (evil-twin--state-map state) key command)))
 
-;;;###autoload
 (defun evil-twin-unset (key &optional states)
   "Remove the two-key chord KEY from evil STATES.
 STATES defaults to `evil-twin-default-states'."
   (evil-twin-define key nil states))
 
-;;;###autoload
 (defun evil-twin-define-many (bindings &optional states)
   "Bind many chords at once in evil STATES.
 BINDINGS is an alist of (KEY . COMMAND) pairs, each bound as by
